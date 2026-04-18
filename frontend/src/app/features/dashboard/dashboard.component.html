@@ -1,0 +1,73 @@
+<div class="dashboard">
+  <!-- Dialogo de confirmacion -->
+  <app-confirm-dialog #confirmDialog></app-confirm-dialog>
+
+  <!-- Seccion de resumen -->
+  <section class="dashboard__summary">
+    <app-monthly-summary [stats]="stats()" />
+    <app-upcoming-renewals [subscriptions]="subscriptions()" />
+  </section>
+
+  <!-- Portafolio de suscripciones -->
+  <section class="dashboard__portfolio">
+    <div class="portfolio-header">
+      <div class="portfolio-top">
+        <div class="portfolio-title">
+          <h2 class="headline-sm">Tu Portafolio Digital</h2>
+          <p class="body-md">Suscripciones activas gestionadas</p>
+        </div>
+        <div class="portfolio-search">
+          <input
+            type="text"
+            placeholder="Buscar suscripciones..."
+            class="search-input"
+            (input)="onSearchChange($event)"
+          />
+        </div>
+      </div>
+      <div class="portfolio-filters">
+        <button class="filter-chip" [class.active]="selectedCategory() === 'all'" (click)="setCategory('all')">Todas</button>
+        <button class="filter-chip" [class.active]="selectedCategory() === 'entertainment'" (click)="setCategory('entertainment')">Entretenimiento</button>
+        <button class="filter-chip" [class.active]="selectedCategory() === 'software'" (click)="setCategory('software')">Software</button>
+        <button class="filter-chip" [class.active]="selectedCategory() === 'utilities'" (click)="setCategory('utilities')">Utilidades</button>
+        <button class="filter-chip" [class.active]="selectedCategory() === 'lifestyle'" (click)="setCategory('lifestyle')">Estilo de vida</button>
+        <button class="filter-chip" (click)="toggleSortByPrice()">Ordenar por precio</button>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-state">
+        <span class="material-icons-outlined loading-spinner">sync</span>
+        <p class="body-md">Cargando suscripciones...</p>
+      </div>
+    } @else {
+      @if (activeSubscriptions().length === 0) {
+        <app-empty-state
+          title="No hay suscripciones activas"
+          description="Agrega tu primera suscripción para comenzar"
+          icon="inbox"
+        ></app-empty-state>
+      } @else {
+        <div class="subscription-grid" @cardAnimation>
+          @for (sub of activeSubscriptions(); track sub.id) {
+            <app-subscription-card
+              [subscription]="sub"
+              (onEdit)="handleEdit($event)"
+              (onDelete)="handleDelete($event)"
+              (onView)="handleView($event)"
+              (onToggleStatus)="handleToggleStatus($event)"
+            ></app-subscription-card>
+          }
+        </div>
+      }
+    }
+
+      <div class="add-section">
+        <div class="add-card">
+          <span class="material-icons-outlined">add</span>
+          <p class="body-md">Agregar Suscripcion</p>
+          <p class="label-md" style="text-transform: none;">Gestiona un nuevo servicio digitalmente</p>
+        </div>
+      </div>
+  </section>
+</div>

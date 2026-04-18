@@ -1,0 +1,10 @@
+<div class="empty-state-card">
+  <span class="material-icons-outlined empty-state-icon">{{ icon }}</span>
+  <div class="empty-state-copy">
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+    <button *ngIf="actionText" class="btn-secondary" (click)="handleAction()">
+      {{ actionText }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,136 @@
+<div class="form-page">
+  <header class="page-header">
+    <h1 class="headline-md">{{ isEditMode ? 'Editar Suscripción' : 'Nueva Suscripción' }}</h1>
+    <p class="body-md">{{ isEditMode ? 'Modifica los detalles de tu suscripción' : 'Añade un nuevo servicio a tu lista' }}</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+    <!-- Nombre del servicio -->
+    <div class="form-group">
+      <label for="name" class="label-md">Nombre del servicio *</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Ej: Netflix, Spotify..."
+        class="form-input"
+        [class.error]="name?.invalid && name?.touched"
+      />
+      <div class="error-message" *ngIf="name?.invalid && name?.touched">
+        @if (name?.getError('required')) {
+          <span>El nombre es obligatorio</span>
+        }
+        @if (name?.getError('minlength')) {
+          <span>Mínimo 2 caracteres</span>
+        }
+      </div>
+    </div>
+
+    <!-- Precio -->
+    <div class="form-group">
+      <label for="price" class="label-md">Precio USD *</label>
+      <input
+        id="price"
+        type="number"
+        step="0.01"
+        formControlName="price"
+        placeholder="0.00"
+        class="form-input"
+        [class.error]="price?.invalid && price?.touched"
+      />
+      <div class="error-message" *ngIf="price?.invalid && price?.touched">
+        @if (price?.getError('required')) {
+          <span>El precio es obligatorio</span>
+        }
+        @if (price?.getError('min')) {
+          <span>El precio debe ser mayor que 0</span>
+        }
+      </div>
+    </div>
+
+    <!-- Ciclo de facturación y Categoría (2 cols en desktop) -->
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label-md">Ciclo de facturación *</label>
+        <div class="billing-cycle-toggle">
+          @for (cycle of billingCycles; track cycle.value) {
+            <button
+              type="button"
+              class="toggle-button"
+              [class.active]="billingCycle?.value === cycle.value"
+              (click)="billingCycle?.setValue(cycle.value)"
+            >
+              {{ cycle.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category" class="label-md">Categoría *</label>
+        <select
+          id="category"
+          formControlName="category"
+          class="form-select"
+        >
+          @for (cat of categories; track cat.value) {
+            <option [value]="cat.value">
+              {{ cat.label }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Próxima fecha de pago -->
+    <div class="form-group">
+      <label for="nextPaymentDate" class="label-md">Próxima fecha de pago *</label>
+      <input
+        id="nextPaymentDate"
+        type="date"
+        formControlName="nextPaymentDate"
+        class="form-input"
+        [class.error]="nextPaymentDate?.invalid && nextPaymentDate?.touched"
+      />
+      <div class="error-message" *ngIf="nextPaymentDate?.invalid && nextPaymentDate?.touched">
+        @if (nextPaymentDate?.getError('required')) {
+          <span>La fecha es obligatoria</span>
+        }
+      </div>
+    </div>
+
+    <!-- Color de marca -->
+    <div class="form-group">
+      <label for="color" class="label-md">Color de marca (opcional)</label>
+      <div class="color-picker-wrapper">
+        <input
+          id="color"
+          type="color"
+          formControlName="color"
+          class="color-picker"
+        />
+        <span class="color-value">{{ color?.value }}</span>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="onCancel()">
+        Cancelar
+      </button>
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="form.invalid || isSubmitting"
+      >
+        @if (isSubmitting) {
+          <span class="material-icons-outlined spinning">sync</span>
+          {{ isEditMode ? 'Actualizando...' : 'Creando...' }}
+        } @else {
+          <span class="material-icons-outlined">{{ isEditMode ? 'save' : 'add' }}</span>
+          {{ isEditMode ? 'Actualizar suscripción' : 'Crear suscripción' }}
+        }
+      </button>
+    </div>
+  </form>
+</div>

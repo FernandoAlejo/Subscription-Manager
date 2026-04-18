@@ -1,0 +1,80 @@
+@use '../../../../styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(25, 28, 29, 0.4);
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
+
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px rgba(25, 28, 29, 0.12);
+  min-width: 320px;
+  max-width: 500px;
+  padding: 2rem;
+  
+
+  @include mobile {
+    min-width: 90%;
+    max-width: none;
+    margin: 1rem;
+  }
+}
+
+.dialog-content {
+  margin-bottom: 2rem;
+
+  h2 {
+    margin-bottom: 0.75rem;
+    color: #191c1d;
+  }
+
+  p {
+    color: #424654;
+    line-height: 1.5;
+  }
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+
+  @include mobile {
+    flex-direction: column-reverse;
+  }
+
+  button {
+    flex: 1;
+    @include mobile {
+      flex: none;
+    }
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+  
+  &.btn-danger {
+    background: linear-gradient(135deg, #ba1a1a, #d32f2f);
+    
+    &:hover {
+      opacity: 0.92;
+    }
+  }
+}
+
+.btn-secondary {
+  @include btn-secondary;
+}

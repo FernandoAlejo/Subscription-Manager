@@ -1,0 +1,115 @@
+<div class="subscriptions-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <h1 class="headline-md">Mis Suscripciones</h1>
+      <p class="body-md">Gestiona tus servicios digitales</p>
+    </div>
+    <button class="btn-add" (click)="navigateToAdd()">
+      <span class="material-icons-outlined">add</span>
+      Nueva Suscripcion
+    </button>
+  </header>
+
+  <!-- Barra de busqueda -->
+  <div class="search-bar">
+    <span class="material-icons-outlined search-icon">search</span>
+    <input
+      type="text"
+      placeholder="Buscar suscripcion..."
+      [ngModel]="searchQuery()"
+      (ngModelChange)="onSearch($event)"
+      class="search-input"
+    />
+  </div>
+
+  <!-- Filtros por categoria -->
+  <div class="filter-chips">
+    <button
+      class="chip"
+      [class.active]="activeFilter() === 'all'"
+      (click)="setFilter('all')"
+    >
+      Todas
+    </button>
+    @for (cat of categories; track cat.value) {
+      <button
+        class="chip"
+        [class.active]="activeFilter() === cat.value"
+        (click)="setFilter(cat.value)"
+      >
+        <span class="material-icons-outlined chip-icon">{{ cat.icon }}</span>
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Resumen -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <span class="label-md">GASTO MENSUAL</span>
+      <span class="display-sm">{{ stats().totalMonthly | currency:'USD':'symbol':'1.2-2' }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="label-md">ACTIVAS</span>
+      <span class="display-sm">{{ stats().count }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="label-md">PROXIMO COBRO</span>
+      @if (nextRenewal(); as next) {
+        <span class="display-sm next-date">{{ next.nextPaymentDate | date:'MMM d' }}</span>
+        <span class="body-md">{{ next.name }}</span>
+      } @else {
+        <span class="body-md">—</span>
+      }
+    </div>
+  </div>
+
+  <section class="subscription-list">
+    @if (isLoading()) {
+      <div class="loading-state">
+        <span class="material-icons-outlined loading-spinner">sync</span>
+        <p class="body-md">Cargando...</p>
+      </div>
+    } @else if (filteredSubscriptions().length === 0) {
+      <div class="empty-state">
+        <span class="material-icons-outlined empty-icon">search_off</span>
+        <p class="body-lg">No se encontraron suscripciones</p>
+        <p class="body-md">Intenta ajustar tu búsqueda o filtro</p>
+      </div>
+    } @else {
+      @for (sub of filteredSubscriptions(); track sub.id) {
+        <div class="subscription-item">
+          <div class="subscription-icon" [style.background-color]="sub.color">
+            <span class="material-icons-outlined">{{ sub.icon }}</span>
+          </div>
+          <div class="subscription-info">
+            <h3 class="subscription-name">{{ sub.name }}</h3>
+            <p class="subscription-category">{{ getCategoryLabel(sub.category) }}</p>
+          </div>
+          <div class="subscription-details">
+            <span class="subscription-price">{{ sub.price | currency:'USD':'symbol':'1.2-2' }}</span>
+            <span class="subscription-cycle">{{ sub.billingCycle === 'monthly' ? 'mes' : 'año' }}</span>
+          </div>
+          <div class="subscription-renewal">
+            <span class="label-sm">Próximo cobro</span>
+            <span class="body-md">{{ sub.nextPaymentDate | date:'MMM d, yyyy' }}</span>
+          </div>
+          <div class="subscription-actions">
+            <button class="btn-icon" (click)="navigateToDetail(sub.id)" title="Ver detalles">
+              <span class="material-icons-outlined">visibility</span>
+            </button>
+            <button class="btn-icon" (click)="navigateToEdit(sub.id)" title="Editar">
+              <span class="material-icons-outlined">edit</span>
+            </button>
+            <button class="btn-icon btn-delete" (click)="handleDelete(sub.id)" title="Eliminar">
+              <span class="material-icons-outlined">delete</span>
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </section>
+
+</div>

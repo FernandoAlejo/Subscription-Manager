@@ -1,0 +1,67 @@
+<div class="subscription-detail" @fadeIn>
+  <div class="detail-header">
+    <button class="btn-back" (click)="goBack()">
+      <span class="material-icons-outlined">arrow_back</span>
+      Volver
+    </button>
+    <div class="actions">
+      <button class="btn-secondary" (click)="onEdit()">
+        <span class="material-icons-outlined">edit</span>
+        Editar
+      </button>
+      <button class="btn-danger" (click)="onDelete()">
+        <span class="material-icons-outlined">delete</span>
+        Eliminar
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <span class="material-icons-outlined loading-spinner">sync</span>
+      <p>Cargando suscripción...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error">
+      <span class="material-icons-outlined">error</span>
+      <p>{{ error() }}</p>
+    </div>
+  } @else if (subscription()) {
+    <div class="detail-content">
+      <div class="detail-card">
+        <div class="card-header">
+          <div class="icon" [style.background-color]="sub.color + '20'" [style.border-color]="sub.color">
+            <span class="material-icons-outlined" [style.color]="sub.color">{{ sub.icon }}</span>
+          </div>
+          <div class="info">
+            <h1 class="title">{{ sub.name }}</h1>
+            <p class="category">{{ sub.category | titlecase }}</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="detail-row">
+            <span class="label">Precio:</span>
+            <span class="value">${{ sub.price }} / {{ sub.billingCycle === 'monthly' ? 'mes' : 'año' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Próximo pago:</span>
+            <span class="value">{{ sub.nextPaymentDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Estado:</span>
+            <span class="value status" [class.active]="sub.status === 'active'" [class.paused]="sub.status === 'paused'">
+              {{ sub.status === 'active' ? 'Activa' : 'Pausada' }}
+            </span>
+          </div>
+          @if (sub.createdAt) {
+            <div class="detail-row">
+              <span class="label">Creada:</span>
+              <span class="value">{{ sub.createdAt | date:'dd/MM/yyyy' }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

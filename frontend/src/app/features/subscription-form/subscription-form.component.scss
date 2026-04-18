@@ -1,0 +1,210 @@
+@use '../../../styles/mixins' as *;
+@use '../../../styles/variables' as *;
+.form-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  @include desktop {
+    padding: 2rem;
+  }
+}
+
+.page-header {
+  margin-bottom: 2rem;
+
+  h1 {
+    margin-bottom: 0.5rem;
+    color: $on-surface;
+  }
+
+  p {
+    color: $on-surface-variant;
+  }
+}
+
+.form-container {
+  background: $surface-container-lowest;
+  border-radius: $radius-lg;
+  padding: 2rem 1.5rem;
+  box-shadow: $shadow-ambient;
+
+  @include desktop {
+    padding: 2.5rem;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.75rem;
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
+.form-row {
+  display: grid;
+  gap: 1.5rem;
+
+  @include desktop {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Labels
+.label-md {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: $on-surface;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+// Inputs
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid $outline;
+  border-radius: $radius-md;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: $on-surface;
+  background: $surface;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-container;
+    box-shadow: 0 0 0 3px rgba($primary-container, 0.1);
+  }
+
+  &:disabled {
+    background: $surface-dim;
+    color: $on-surface-variant;
+    cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: $error;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($error, 0.1);
+    }
+  }
+}
+
+// Error messages
+.error-message {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+  color: $error;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  span {
+    display: block;
+
+    &:not(:last-child) {
+      margin-bottom: 0.25rem;
+    }
+  }
+}
+
+// Billing cycle toggle
+.billing-cycle-toggle {
+  display: flex;
+  gap: 0.5rem;
+  background: $surface-container;
+  border-radius: $radius-md;
+  padding: 0.25rem;
+}
+
+.toggle-button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: calc($radius-md - 2px);
+  background: transparent;
+  color: $on-surface-variant;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: rgba($primary-container, 0.08);
+  }
+
+  &.active {
+    background: $primary-container;
+    color: $on-primary-container;
+  }
+}
+
+// Color picker
+.color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.color-picker {
+  width: 60px;
+  height: 60px;
+  border: 2px solid $outline;
+  border-radius: $radius-md;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-container;
+    box-shadow: 0 0 0 3px rgba($primary-container, 0.1);
+  }
+}
+
+.color-value {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  color: $on-surface-variant;
+  font-weight: 600;
+}
+
+// Form actions
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+
+  @include mobile {
+    flex-direction: column-reverse;
+  }
+
+  button {
+    flex: 1;
+  }
+}
+
+// Buttons - Import from mixins
+.btn-primary {
+  @include btn-primary;
+}
+
+.btn-secondary {
+  @include btn-secondary;
+}
+
+// Loading spinner animation
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
